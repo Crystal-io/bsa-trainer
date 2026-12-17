@@ -1,0 +1,10 @@
+{
+  "name": "bsa-trainer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Тесты для подготовки бизнес-системных аналитиков. Без сервера и регистрации — прогресс хранится в браузере.",
+  "type": "module",
+  "scripts": {
+    "dev": "node serve.mjs"
+  }
+}
