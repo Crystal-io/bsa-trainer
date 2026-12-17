@@ -57,8 +57,10 @@ eas build --profile preview --platform android   # собрать устанав
 eas update --channel preview --message "..."      # отправить обновление на устройства с этой сборкой
 ```
 
-Сборка ещё не запускалась — расходует минуты сборки EAS, поэтому первый запуск
-делается осознанно, не автоматически.
+Первая сборка (`preview`, Android) готова — 2026-12-17:
+https://expo.dev/accounts/darkwingmike/projects/bsa-trainer/builds/b8698966-a59f-44b6-ac39-2df3f1ee053b
+Прямая ссылка на APK (действует до 2026-12-31):
+https://expo.dev/artifacts/eas/FHDgiUujkNWRkmzun6CrqkV8B1A5MW_6Gi7wQDo_3yc.apk
 
 ## Данные и приватность
 
