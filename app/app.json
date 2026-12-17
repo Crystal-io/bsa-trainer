@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "BSA Тренажёр",
+    "slug": "bsa-trainer",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.darkwingduck.bsatrainer"
+    },
+    "android": {
+      "package": "com.darkwingduck.bsatrainer",
+      "adaptiveIcon": {
+        "backgroundColor": "#102026",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "backgroundColor": "#102026",
+    "extra": {
+      "eas": {
+        "projectId": "edfc7cd1-fcbc-4819-9739-42cfd21177a9"
+      }
+    },
+    "owner": "darkwingmike",
+    "runtimeVersion": {
+      "policy": "appVersion"
+    },
+    "updates": {
+      "url": "https://u.expo.dev/edfc7cd1-fcbc-4819-9739-42cfd21177a9"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+# BSA Тренажёр — Android/iOS приложение
+
+Нативная оболочка над тем же тренажёром, что живёт в [`../web`](../web): тесты для
+подготовки бизнес-системных аналитиков, офлайн, без регистрации. Банк вопросов —
+общий файл [`../content/questions.json`](../content/questions.json), не копия.
+
+Построено так же, как [Driver](https://github.com/Crystal-io/driver): Expo SDK 58,
+один `App.tsx`-экран без роутера, `expo-updates` для доставки обновлений без
+публикации в сторе.
+
+## Tech stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Expo SDK 58, React Native 0.88, React 19, TypeScript |
+| Навигация | Ручное переключение состояния в `App.tsx` (список тем ↔ тест) |
+| Локальное хранилище | `AsyncStorage` — только лучший результат по теме |
+| Банк вопросов | `../content/questions.json`, виден через `metro.config.js` (watchFolders) |
+| OTA-обновления | `expo-updates` / EAS Update |
+
+## Структура
+
+```
+App.tsx                   Шапка, баннер OTA-обновления, переключение экранов
+src/
+  types.ts                 Типы вопроса/темы/лучшего результата
+  shuffle.ts               Перемешивание вопросов и вариантов
+  storage.ts               AsyncStorage: чтение/запись лучшего результата
+  data/questions.ts         Импорт общего банка вопросов
+  screens/
+    TopicList.tsx           Список тем и прогресс по каждой
+    Quiz.tsx                Вопрос → ответ → следующий → результат с разбором
+```
+
+## Запуск
+
+```bash
+npm install
+npx expo start
+```
+
+Открыть в Expo Go по QR, или `npx expo start --web` для проверки в браузере без
+телефона.
+
+```bash
+npx tsc --noEmit     # типы
+npx expo-doctor       # здоровье конфигурации и зависимостей
+```
+
+## EAS (облачная сборка, OTA-обновления)
+
+Проект уже создан и привязан: `@darkwingmike/bsa-trainer`
+(https://expo.dev/accounts/darkwingmike/projects/bsa-trainer).
+
+```bash
+eas build --profile preview --platform android   # собрать устанавливаемый APK
+eas update --channel preview --message "..."      # отправить обновление на устройства с этой сборкой
+```
+
+Сборка ещё не запускалась — расходует минуты сборки EAS, поэтому первый запуск
+делается осознанно, не автоматически.
+
+## Данные и приватность
+
+Всё хранится на устройстве (`AsyncStorage`, только лучший результат по теме).
+Сервера нет, аккаунта нет, аналитики нет.

@@ -165,7 +165,7 @@ function finishQuiz(state) {
   document.getElementById('back').addEventListener('click', () => renderTopics());
 }
 
-fetch('questions.json')
+fetch('/content/questions.json')
   .then(r => r.json())
   .then(data => { DATA = data; renderTopics(); })
   .catch(() => { app.innerHTML = '<p>Не удалось загрузить вопросы.</p>'; });
