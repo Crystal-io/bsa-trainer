@@ -14,41 +14,58 @@ const NIGHT = '#1b2250', SUN = '#ff8a3d', EMBER = '#b4470c', CLOUD = '#fff6ea', 
 
 // The owl, drawn once on a 64x64 grid, centered near (32, 33). No text baked in —
 // an app icon's mark must still read at 48px, where initials turn to mud.
-const OWL = `
-<path d="M12,34C10,17 19,7 32,7C45,7 54,17 52,34C53,41 50,46 44,47C42,49 38,49 36,47C33,49 31,49 28,47C26,49 22,49 20,47C14,46 11,41 12,34Z" fill="${SUN}"/>
-<path d="M8,20l9,4l-2,8l-8,-3z" fill="${EMBER}"/>
-<path d="M12,18l8,6l-3,7l-7,-5z" fill="${EMBER}"/>
-<path d="M56,20l-9,4l2,8l8,-3z" fill="${EMBER}"/>
-<path d="M52,18l-8,6l3,7l7,-5z" fill="${EMBER}"/>
+// Draw order matters: tufts first (so the head dome covers their base and only
+// the curved tips show, like real feathers), then the dome, then the cap on top.
+const TUFTS = `
+<path d="M22,22c-6,-2 -10,-8 -9,-16c3,3 7,9 9,16z" fill="${EMBER}"/>
+<path d="M42,22c6,-2 10,-8 9,-16c-3,3 -7,9 -9,16z" fill="${EMBER}"/>
+`.trim();
+
+const DOME = `<path d="M12,34C10,17 19,7 32,7C45,7 54,17 52,34C53,41 50,46 44,47C42,49 38,49 36,47C33,49 31,49 28,47C26,49 22,49 20,47C14,46 11,41 12,34Z" fill="${SUN}"/>`;
+
+const CAP = `
+<path d="M32,5l12,5l-12,5l-12,-5z" fill="${EMBER}"/>
+<rect x="26" y="10" width="12" height="3" fill="${EMBER}"/>
+<path d="M32,10v4" stroke="${NIGHT}" stroke-width="1.3"/>
+<circle cx="32" cy="15" r="1.4" fill="${NIGHT}"/>
+`.trim();
+
+const FACE = `
 <ellipse cx="23" cy="29" rx="11" ry="12" fill="${WHITE}"/>
 <ellipse cx="41" cy="29" rx="11" ry="12" fill="${WHITE}"/>
 <path d="M14,22c3,-3 7,-4 11,-2" stroke="${EMBER}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <path d="M50,22c-3,-3 -7,-4 -11,-2" stroke="${EMBER}" stroke-width="1.6" fill="none" stroke-linecap="round"/>
 <circle cx="23" cy="30" r="7.5" fill="${NIGHT}"/><circle cx="23" cy="30" r="6" fill="#4a2a12"/><circle cx="24.5" cy="31.5" r="2.6" fill="${NIGHT}"/><circle cx="20.5" cy="27" r="1.6" fill="${WHITE}"/><circle cx="25.5" cy="33" r=".7" fill="${WHITE}"/>
 <circle cx="41" cy="30" r="7.5" fill="${NIGHT}"/><circle cx="41" cy="30" r="6" fill="#4a2a12"/><circle cx="42.5" cy="31.5" r="2.6" fill="${NIGHT}"/><circle cx="38.5" cy="27" r="1.6" fill="${WHITE}"/><circle cx="43.5" cy="33" r=".7" fill="${WHITE}"/>
-<path d="M32,36l-3,4c2,2 4,2 6,0z" fill="${GOLD}"/>
-<path d="M13,34c-4,4 -5,12 -1,18c3,-2 5,-8 5,-13c1,-3 0,-4 -4,-5z" fill="${EMBER}"/>
-<path d="M51,34c4,4 5,12 1,18c-3,-2 -5,-8 -5,-13c-1,-3 0,-4 4,-5z" fill="${EMBER}"/>
-<path d="M7,56c10,-8 20,-8 28,-2v-12c-10,-7 -20,-7 -28,2z" fill="${SUN}"/>
-<path d="M57,56c-10,-8 -20,-8 -28,-2v-12c10,-7 20,-7 28,2z" fill="${EMBER}"/>
-<path d="M14,37c-2,7 -2,13 1,19" stroke="${NIGHT}" stroke-width="2" fill="none" stroke-linecap="round"/>
-<path d="M50,37c2,7 2,13 -1,19" stroke="${NIGHT}" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M32,36l-4,5c2.5,2.5 5.5,2.5 8,0z" fill="${GOLD}"/>
 `.trim();
 
-// Same silhouette, no book, for a cleaner Android monochrome layer: solid fill
-// with two eye-holes cut out via mask, so the system's single-color tint still
-// shows the owl shape rather than a flat blob.
+const WINGS = `
+<path d="M10,38c-5,4 -6,12 -2,18c3,-3 5,-8 5,-13c1,-3 0,-4 -3,-5z" fill="${EMBER}"/>
+<path d="M54,38c5,4 6,12 2,18c-3,-3 -5,-8 -5,-13c-1,-3 0,-4 3,-5z" fill="${EMBER}"/>
+`.trim();
+
+// A single flat ribbon instead of two pointed pages meeting in a "V" — the
+// earlier version's sharp bottom corners read as a tail or a crown, not a book.
+const BOOK = `
+<path d="M8,46Q32,36 56,46L56,60Q32,52 8,60Z" fill="${SUN}"/>
+<line x1="32" y1="37" x2="32" y2="53" stroke="${EMBER}" stroke-width="2"/>
+`.trim();
+
+const OWL = `${TUFTS}${DOME}${CAP}${FACE}${WINGS}${BOOK}`;
+
+// Same silhouette, no book or cap, for a cleaner Android monochrome layer: solid
+// fill with two eye-holes cut out via mask, so the system's single-color tint
+// still shows the owl shape rather than a flat blob.
 const OWL_MONO_MASKED = `
 <mask id="mono-eyes"><rect width="64" height="64" fill="#fff"/>
 <circle cx="23" cy="30" r="6" fill="#000"/><circle cx="41" cy="30" r="6" fill="#000"/></mask>
 <g mask="url(#mono-eyes)">
+<path d="M22,22c-6,-2 -10,-8 -9,-16c3,3 7,9 9,16z" fill="currentColor"/>
+<path d="M42,22c6,-2 10,-8 9,-16c-3,3 -7,9 -9,16z" fill="currentColor"/>
 <path d="M12,34C10,17 19,7 32,7C45,7 54,17 52,34C53,41 50,46 44,47C42,49 38,49 36,47C33,49 31,49 28,47C26,49 22,49 20,47C14,46 11,41 12,34Z" fill="currentColor"/>
-<path d="M8,20l9,4l-2,8l-8,-3z" fill="currentColor"/>
-<path d="M12,18l8,6l-3,7l-7,-5z" fill="currentColor"/>
-<path d="M56,20l-9,4l2,8l8,-3z" fill="currentColor"/>
-<path d="M52,18l-8,6l3,7l7,-5z" fill="currentColor"/>
-<path d="M13,34c-4,4 -5,12 -1,18c3,-2 5,-8 5,-13c1,-3 0,-4 -4,-5z" fill="currentColor"/>
-<path d="M51,34c4,4 5,12 1,18c-3,-2 -5,-8 -5,-13c-1,-3 0,-4 4,-5z" fill="currentColor"/>
+<path d="M10,38c-5,4 -6,12 -2,18c3,-3 5,-8 5,-13c1,-3 0,-4 -3,-5z" fill="currentColor"/>
+<path d="M54,38c5,4 6,12 2,18c-3,-3 -5,-8 -5,-13c-1,-3 0,-4 3,-5z" fill="currentColor"/>
 </g>
 `.trim();
 
