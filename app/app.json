@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "BSA Тренажёр",
+    "name": "BrainMe",
     "slug": "bsa-trainer",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -13,7 +13,7 @@
     "android": {
       "package": "com.darkwingduck.bsatrainer",
       "adaptiveIcon": {
-        "backgroundColor": "#102026",
+        "backgroundColor": "#1b2250",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -23,7 +23,7 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
-    "backgroundColor": "#102026",
+    "backgroundColor": "#1b2250",
     "extra": {
       "eas": {
         "projectId": "edfc7cd1-fcbc-4819-9739-42cfd21177a9"

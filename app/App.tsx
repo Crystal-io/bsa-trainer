@@ -53,7 +53,7 @@ function AppInner() {
       <StatusBar barStyle="light-content" />
       <UpdateBanner />
       <View style={st.header}>
-        <Text style={st.h1}>Тренажёр BSA</Text>
+        <Text style={st.h1}>BrainMe</Text>
         <Text style={st.sub}>Без регистрации — прогресс хранится только на этом устройстве.</Text>
       </View>
       <View style={st.body}>
@@ -76,10 +76,10 @@ export default function App() {
 }
 
 const st = StyleSheet.create({
-  root: { flex: 1, backgroundColor: '#fdfaf4' },
-  header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 12, backgroundColor: '#102026' },
+  root: { flex: 1, backgroundColor: '#fff6ea' },
+  header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 12, backgroundColor: '#1b2250' },
   h1: { fontSize: 22, fontWeight: '800', color: '#fff' },
-  sub: { fontSize: 13, color: '#9fb0b4', marginTop: 4 },
+  sub: { fontSize: 13, color: '#b9c0d6', marginTop: 4 },
   body: { flex: 1 },
 });
 
@@ -90,11 +90,11 @@ const ub = StyleSheet.create({
     gap: 10,
     paddingVertical: 8,
     paddingHorizontal: 14,
-    backgroundColor: '#85ced1',
+    backgroundColor: '#ff8a3d',
   },
-  txt: { flex: 1, color: '#102026', fontWeight: '600' },
-  btn: { backgroundColor: '#102026', borderRadius: 8, paddingVertical: 6, paddingHorizontal: 12 },
+  txt: { flex: 1, color: '#1b2250', fontWeight: '600' },
+  btn: { backgroundColor: '#1b2250', borderRadius: 8, paddingVertical: 6, paddingHorizontal: 12 },
   btnTxt: { color: '#fff', fontWeight: '700', fontSize: 13 },
   close: { padding: 4 },
-  closeTxt: { color: '#102026', fontWeight: '700' },
+  closeTxt: { color: '#1b2250', fontWeight: '700' },
 });
