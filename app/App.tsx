@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Image, StatusBar, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaProvider, useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Updates from 'expo-updates';
 import TopicList from './src/screens/TopicList';
@@ -53,7 +53,10 @@ function AppInner() {
       <StatusBar barStyle="light-content" />
       <UpdateBanner />
       <View style={st.header}>
-        <Text style={st.h1}>BrainMe</Text>
+        <View style={st.brand}>
+          <Image source={require('./assets/mark.png')} style={st.mark} accessibilityLabel="BrainMe" />
+          <Text style={st.h1}>BrainMe</Text>
+        </View>
         <Text style={st.sub}>Без регистрации — прогресс хранится только на этом устройстве.</Text>
       </View>
       <View style={st.body}>
@@ -78,6 +81,8 @@ export default function App() {
 const st = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#fff6ea' },
   header: { paddingHorizontal: 20, paddingTop: 16, paddingBottom: 12, backgroundColor: '#1b2250' },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  mark: { width: 28, height: 28 },
   h1: { fontSize: 22, fontWeight: '800', color: '#fff' },
   sub: { fontSize: 13, color: '#b9c0d6', marginTop: 4 },
   body: { flex: 1 },

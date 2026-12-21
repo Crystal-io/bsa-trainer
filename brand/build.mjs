@@ -1,4 +1,4 @@
-// BrainMe brand mark — a wand over an open book, several renders.
+// BrainMe brand mark — B, M and a bold lightning bolt, several renders.
 // Run: node brand/build.mjs  (needs sharp from ../../KACHIKI.DEV/node_modules/sharp)
 import fs from 'node:fs';
 import path from 'node:path';
@@ -10,39 +10,23 @@ const sharp = require(path.join(import.meta.dirname, '../../KACHIKI.DEV/node_mod
 const HERE = import.meta.dirname;
 const ASSETS = path.join(HERE, '../app/assets');
 
-const NIGHT = '#1b2250', SUN = '#ff8a3d', EMBER = '#b4470c', CLOUD = '#fff6ea', WHITE = '#ffffff', GOLD = '#f2c230';
+const NIGHT = '#1b2250', SUN = '#ff8a3d', CLOUD = '#fff6ea';
 
-// Open book + magic wand, drawn once on a 64x64 grid. No text baked in — an app
-// icon's mark must still read at 48px, where initials turn to mud.
+// B, M and a bolt, drawn once on a 64x64 grid. No "BrainMe" spelled out in
+// full — an app icon's mark must still read at 48px, where small text turns
+// to mud. The bolt is the only accent color; the letters stay quiet.
+const B = `<path d="M8,46V18h9c4,0 7,2 7,6c0,3 -2,5 -4,6c3,1 5,3 5,7c0,4 -3,7 -7,7H8" fill="none" stroke="${CLOUD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const M = `<path d="M42,46V18l7,9l7,-9v28" fill="none" stroke="${CLOUD}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+const BOLT = `<path d="M38,6 L20,32 L29,32 L16,58 L48,22 L35,22 Z" fill="${SUN}"/>`;
 
-// A single flat ribbon instead of two pointed pages meeting in a "V" — two
-// pages meeting at a point read as a tail or a crown, not a book.
-const star = (cx, cy, r, inner) =>
-  `M${cx},${cy - r} Q${cx + inner},${cy - inner} ${cx + r},${cy} ` +
-  `Q${cx + inner},${cy + inner} ${cx},${cy + r} Q${cx - inner},${cy + inner} ${cx - r},${cy} ` +
-  `Q${cx - inner},${cy - inner} ${cx},${cy - r} Z`;
+const MARK = `${B}${M}${BOLT}`;
 
-const BOOK = `
-<path d="M8,38Q32,26 56,38L56,58Q32,48 8,58Z" fill="${SUN}"/>
-<line x1="32" y1="28" x2="32" y2="48" stroke="${EMBER}" stroke-width="2.5"/>
-`.trim();
-
-const WAND = `
-<line x1="16" y1="54" x2="47" y2="15" stroke="${WHITE}" stroke-width="4.5" stroke-linecap="round"/>
-<line x1="19" y1="50" x2="23" y2="45" stroke="${EMBER}" stroke-width="4.5" stroke-linecap="round"/>
-<path d="${star(47, 13, 7, 2.5)}" fill="${WHITE}"/>
-<path d="${star(35, 21, 3, 1)}" fill="${SUN}"/>
-<path d="${star(53, 23, 2.5, .9)}" fill="${SUN}"/>
-`.trim();
-
-const MARK = `${BOOK}${WAND}`;
-
-// Same shapes, one flat color, for the Android monochrome layer: the system
-// tints this itself, so no color choice here matters, only the silhouette.
+// Same silhouette, one flat color, for the Android monochrome layer: the
+// system tints this itself, so no color choice here matters.
 const MARK_MONO = `
-<path d="M8,38Q32,26 56,38L56,58Q32,48 8,58Z" fill="currentColor"/>
-<line x1="16" y1="54" x2="47" y2="15" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
-<path d="${star(47, 13, 7, 2.5)}" fill="currentColor"/>
+<path d="M8,46V18h9c4,0 7,2 7,6c0,3 -2,5 -4,6c3,1 5,3 5,7c0,4 -3,7 -7,7H8" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M42,46V18l7,9l7,-9v28" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M38,6 L20,32 L29,32 L16,58 L48,22 L35,22 Z" fill="currentColor"/>
 `.trim();
 
 const svg = body => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">${body}</svg>\n`;
@@ -88,5 +72,10 @@ const png = (svgText, size) => sharp(Buffer.from(svgText), { density: 2200 }).re
     path.join(ASSETS, 'android-icon-monochrome.png'),
     await png(svg(scaled(MARK_MONO, 0.62)), 432),
   );
+
+  // No tile, transparent background — for the in-app header, which already
+  // paints its own navy background behind it.
+  await fs.promises.writeFile(path.join(ASSETS, 'mark.png'), await png(svg(MARK), 256));
+
   console.log('BrainMe icon assets written to', ASSETS);
 })();

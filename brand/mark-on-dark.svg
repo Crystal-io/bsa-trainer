@@ -1,6 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M8,38Q32,26 56,38L56,58Q32,48 8,58Z" fill="#ff8a3d"/>
-<line x1="32" y1="28" x2="32" y2="48" stroke="#b4470c" stroke-width="2.5"/><line x1="16" y1="54" x2="47" y2="15" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round"/>
-<line x1="19" y1="50" x2="23" y2="45" stroke="#b4470c" stroke-width="4.5" stroke-linecap="round"/>
-<path d="M47,6 Q49.5,10.5 54,13 Q49.5,15.5 47,20 Q44.5,15.5 40,13 Q44.5,10.5 47,6 Z" fill="#ffffff"/>
-<path d="M35,18 Q36,20 38,21 Q36,22 35,24 Q34,22 32,21 Q34,20 35,18 Z" fill="#ff8a3d"/>
-<path d="M53,20.5 Q53.9,22.1 55.5,23 Q53.9,23.9 53,25.5 Q52.1,23.9 50.5,23 Q52.1,22.1 53,20.5 Z" fill="#ff8a3d"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path d="M8,46V18h9c4,0 7,2 7,6c0,3 -2,5 -4,6c3,1 5,3 5,7c0,4 -3,7 -7,7H8" fill="none" stroke="#fff6ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M42,46V18l7,9l7,-9v28" fill="none" stroke="#fff6ea" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M38,6 L20,32 L29,32 L16,58 L48,22 L35,22 Z" fill="#ff8a3d"/></svg>
