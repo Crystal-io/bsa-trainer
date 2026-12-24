@@ -14,6 +14,7 @@ interface LogEntry {
   options: string[];
   correct: number;
   chosen: number;
+  why?: string;
 }
 
 export default function Quiz({ topicId, onBack }: Props) {
@@ -33,7 +34,7 @@ export default function Quiz({ topicId, onBack }: Props) {
     setChosen(oi);
     const isRight = oi === q.correct;
     if (isRight) setScore(s => s + 1);
-    setLog(l => [...l, { q: q.q, options: q.options, correct: q.correct, chosen: oi }]);
+    setLog(l => [...l, { q: q.q, options: q.options, correct: q.correct, chosen: oi, why: q.why }]);
   }
 
   function next() {
@@ -78,6 +79,7 @@ export default function Quiz({ topicId, onBack }: Props) {
             <Text style={st.reviewQ}>{w.q}</Text>
             <Text style={st.reviewWrong}>Ваш ответ: {w.options[w.chosen]}</Text>
             <Text style={st.reviewRight}>Верный ответ: {w.options[w.correct]}</Text>
+            {w.why ? <Text style={st.why}>{w.why}</Text> : null}
           </View>
         ))}
       </ScrollView>
@@ -113,6 +115,7 @@ export default function Quiz({ topicId, onBack }: Props) {
             </TouchableOpacity>
           );
         })}
+        {chosen !== null && q.why ? <Text style={st.why}>{q.why}</Text> : null}
         <View style={st.actsRow}>
           <Text style={st.feedback}>
             {chosen === null ? '' : chosen === q.correct ? 'Верно.' : 'Неверно.'}
@@ -143,6 +146,17 @@ const st = StyleSheet.create({
   optTxt: { color: '#102026' },
   optCorrect: { borderColor: '#2f7d5c', backgroundColor: '#e4f3eb' },
   optWrong: { borderColor: '#b3433a', backgroundColor: '#fbe9e7' },
+  why: {
+    marginTop: 8,
+    paddingVertical: 10,
+    paddingHorizontal: 14,
+    borderLeftWidth: 3,
+    borderLeftColor: '#85ced1',
+    backgroundColor: '#fdfaf4',
+    fontSize: 15,
+    lineHeight: 22,
+    color: '#102026',
+  },
   actsRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8, gap: 12 },
   feedback: { fontSize: 14, color: '#4a5e63' },
   btn: { minHeight: 44, paddingHorizontal: 20, borderRadius: 10, backgroundColor: '#102026', justifyContent: 'center' },

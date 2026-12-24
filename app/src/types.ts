@@ -2,6 +2,7 @@ export interface Question {
   q: string;
   options: string[];
   correct: number;
+  why?: string;
 }
 
 export interface Topic {

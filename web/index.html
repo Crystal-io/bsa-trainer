@@ -26,16 +26,18 @@
   .opt.correct{border-color:var(--good);background:#e4f3eb}
   .opt.wrong{border-color:var(--bad);background:#fbe9e7}
   .opt:disabled{cursor:default}
+  .why{margin:14px 0 0;padding:12px 16px;border-left:3px solid var(--aqua);background:var(--paper);border-radius:0 10px 10px 0;font-size:16px}
   .acts{display:flex;justify-content:space-between;align-items:center;margin-top:16px}
   .btn{min-height:44px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:#fff;font-weight:600;cursor:pointer}
   .btn:disabled{opacity:.4;cursor:default}
   .ghost{background:none;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor;border-radius:10px;padding:0 16px;min-height:44px;cursor:pointer;font:inherit}
   .result{text-align:center}
-  .result b{display:block;font-size:40px;margin:14px 0 4px}
-  .review{margin-top:24px;text-align:left}
+  .result>b{display:block;font-size:40px;margin:14px 0 4px}
+  .review{margin:24px 0 0;padding:0;list-style:none;text-align:left}
   .review li{margin-bottom:14px;padding:12px 16px;border-radius:10px;background:var(--mist)}
   .review .yours{color:var(--bad)}
   .review .right{color:var(--good)}
+  .review .why{margin-top:10px}
   .small{font-size:14px;color:#4a5e63}
   .back{display:inline-block;margin-bottom:16px;color:inherit}
 </style>
@@ -53,6 +55,10 @@ const store = {
 
 let DATA = null;
 
+const ESC = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' };
+const esc = s => String(s).replace(/[&<>"]/g, c => ESC[c]);
+const plural = n => new Intl.PluralRules('ru').select(n) === 'one' ? 'вопрос' : new Intl.PluralRules('ru').select(n) === 'few' ? 'вопроса' : 'вопросов';
+
 function renderTopics() {
   const html = [
     '<div class="topics">',
@@ -60,7 +66,7 @@ function renderTopics() {
       const best = store.get(t.id);
       const label = best ? `Лучший результат: ${best.score}/${best.total}` : 'Ещё не пройдено';
       return `<button class="topic" data-topic="${t.id}">
-        <span><b>${t.name}</b><span>${t.questions.length} вопросов</span></span>
+        <span><b>${esc(t.name)}</b><span>${t.questions.length} ${plural(t.questions.length)}</span></span>
         <span class="progress">${label}</span>
       </button>`;
     }),
@@ -97,8 +103,9 @@ function renderQuestion(state) {
     <a href="#" class="back" id="quit">← Выбрать другую тему</a>
     <div class="card">
       <p class="qnum">Вопрос ${i + 1} из ${order.length} · ${topic.name}</p>
-      <p class="qtext">${q.q}</p>
-      <div id="opts">${optOrder.map(oi => `<button class="opt" data-oi="${oi}">${q.options[oi]}</button>`).join('')}</div>
+      <p class="qtext">${esc(q.q)}</p>
+      <div id="opts">${optOrder.map(oi => `<button class="opt" data-oi="${oi}">${esc(q.options[oi])}</button>`).join('')}</div>
+      <p class="why" id="why" hidden></p>
       <div class="acts">
         <span class="small" id="feedback"></span>
         <button class="btn" id="next" disabled>Дальше</button>
@@ -115,7 +122,7 @@ function renderQuestion(state) {
       const chosen = Number(btn.dataset.oi);
       const isRight = chosen === q.correct;
       if (isRight) state.score++;
-      state.log.push({ q: q.q, options: q.options, correct: q.correct, chosen });
+      state.log.push({ q: q.q, options: q.options, correct: q.correct, chosen, why: q.why });
       opts.forEach(b => {
         b.disabled = true;
         const oi = Number(b.dataset.oi);
@@ -123,6 +130,11 @@ function renderQuestion(state) {
         else if (oi === chosen) b.classList.add('wrong');
       });
       document.getElementById('feedback').textContent = isRight ? 'Верно.' : 'Неверно.';
+      if (q.why) {
+        const why = document.getElementById('why');
+        why.textContent = q.why;
+        why.hidden = false;
+      }
       document.getElementById('next').disabled = false;
     });
   });
@@ -155,9 +167,10 @@ function finishQuiz(state) {
       </div>
       ${wrong.length ? `<ul class="review">${wrong.map(w => `
         <li>
-          <p><b>${w.q}</b></p>
-          <p class="yours">Ваш ответ: ${w.options[w.chosen]}</p>
-          <p class="right">Верный ответ: ${w.options[w.correct]}</p>
+          <p><b>${esc(w.q)}</b></p>
+          <p class="yours">Ваш ответ: ${esc(w.options[w.chosen])}</p>
+          <p class="right">Верный ответ: ${esc(w.options[w.correct])}</p>
+          ${w.why ? `<p class="why">${esc(w.why)}</p>` : ''}
         </li>`).join('')}</ul>` : ''}
     </div>`;
 

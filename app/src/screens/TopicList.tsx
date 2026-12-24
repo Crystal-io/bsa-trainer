@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { quizData } from '../data/questions';
+import { questionsLabel } from '../plural';
 import { getBest } from '../storage';
 import type { Best } from '../types';
 
@@ -32,7 +33,7 @@ export default function TopicList({ onPick }: Props) {
         return (
           <TouchableOpacity key={t.id} style={st.card} onPress={() => onPick(t.id)}>
             <Text style={st.name}>{t.name}</Text>
-            <Text style={st.meta}>{t.questions.length} вопросов</Text>
+            <Text style={st.meta}>{questionsLabel(t.questions.length)}</Text>
             <Text style={st.progress}>{label}</Text>
           </TouchableOpacity>
         );
