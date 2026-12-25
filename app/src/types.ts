@@ -3,6 +3,11 @@ export interface Question {
   options: string[];
   correct: number;
   why?: string;
+  // Bookkeeping for the weekly question-bank agent; the UI doesn't read these.
+  source?: string;
+  added?: string;
+  checked?: string;
+  reviewBy?: string;
 }
 
 export interface Topic {
